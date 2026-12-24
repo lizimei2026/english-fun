@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-en-title="Menu - HotWave Kitchen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="热浪快厨招牌菜单：手作汉堡、黄金小食、冰爽饮品与超值套餐。">
+  <title>招牌菜单 - 热浪快厨 HotWave Kitchen</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../images/logo.svg" alt="热浪快厨标志">
+        <span data-en="HotWave Kitchen<small>HOTWAVE KITCHEN</small>">热浪快厨<small>HOTWAVE KITCHEN</small></span>
+      </a>
+      <button class="lang-btn" id="langBtn" aria-label="切换语言 / Switch language">EN</button>
+      <button class="nav-toggle" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="../index.html" data-en="Home">首页</a>
+        <a href="menu.html" data-en="Menu">招牌菜单</a>
+        <a href="store.html" data-en="Stores &amp; Delivery">门店与配送</a>
+        <a href="feedback.html" data-en="Feedback">用户反馈</a>
+        <a href="about.html" data-en="About Us">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======== 大屏横幅 ======== -->
+  <section class="detail-hero">
+    <div class="container">
+      <div>
+        <h1 data-en="Signature Menu">招牌菜单</h1>
+        <p class="lead" data-en="From handmade burgers to golden snacks and icy drinks — every item is our kitchen's pride. Take a look, then order.">从手作汉堡到黄金小食、冰爽饮品 —— 每一款都是厨房的得意之作。先看看，再点单。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu-list" data-en="Browse the Menu">开始点单</a>
+          <a class="btn btn-ghost" href="burger.html" data-en="Meet Our No.1">人气 No.1 详情</a>
+        </div>
+      </div>
+      <div class="detail-art">
+        <img src="../images/combo.svg" alt="超值套餐插画 / Combo illustration">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu-list" style="padding-bottom: 26px;">
+    <div class="container">
+      <!-- 分类筛选（JS 实现） -->
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all" data-en="All">全部</button>
+        <button class="filter-btn" data-filter="burger" data-en="Burgers">汉堡主食</button>
+        <button class="filter-btn" data-filter="snack" data-en="Snacks">黄金小食</button>
+        <button class="filter-btn" data-filter="drink" data-en="Drinks">冰爽饮品</button>
+        <button class="filter-btn" data-filter="combo" data-en="Combos">超值套餐</button>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal" data-category="burger">
+          <div class="thumb"><img src="../images/burger.svg" alt="双层芝士牛肉堡 / Double cheese beef burger"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Burgers">汉堡主食</span>
+            <h3 data-en="Double Cheese Beef Burger">双层芝士牛肉堡</h3>
+            <p data-en="Two freshly grilled beef patties with double cheddar — the signature of signatures.">两片现煎牛肉饼 + 双层车打芝士，招牌中的招牌。</p>
+            <div class="price">¥26</div>
+            <a class="btn btn-ghost" href="burger.html" data-en="View Details →">查看详情 →</a>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="burger">
+          <div class="thumb"><img src="../images/chicken.svg" alt="香酥鸡腿堡 / Crispy chicken burger"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Burgers">汉堡主食</span>
+            <h3 data-en="Crispy Chicken Burger">香酥鸡腿堡</h3>
+            <p data-en="A whole boneless chicken leg, battered and fried to order, served with honey mustard.">整块去骨鸡腿肉现裹现炸，外酥里嫩，配蜂蜜芥末酱。</p>
+            <div class="price">¥22</div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="snack">
+          <div class="thumb"><img src="../images/fries.svg" alt="黄金脆薯 / Golden fries"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Snacks">黄金小食</span>
+            <h3 data-en="Golden Fries (Large)">黄金脆薯（大）</h3>
+            <p data-en="Freshly fried fries with secret seaweed seasoning. Free ketchup refills.">现炸薯条配秘制海苔粉，番茄酱免费续加。</p>
+            <div class="price">¥12</div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="snack">
+          <div class="thumb"><img src="../images/chicken.svg" alt="香辣鸡翅 / Spicy chicken wings"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Snacks">黄金小食</span>
+            <h3 data-en="Spicy Chicken Wings (4 pcs)">香辣鸡翅（4 只）</h3>
+            <p data-en="Marinated for 12 hours — mildly spicy with a sweet finish. Best with an iced drink.">腌制 12 小时，微辣回甜，配冰饮刚刚好。</p>
+            <div class="price">¥18</div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="drink">
+          <div class="thumb"><img src="../images/drink.svg" alt="冰爽气泡饮 / Sparkling cooler"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Drinks">冰爽饮品</span>
+            <h3 data-en="Sparkling Cooler">冰爽气泡饮</h3>
+            <p data-en="Lime or berry flavor, fine bubbles and free ice refills.">青柠 / 莓果双口味，气泡绵密，冰块免费续。</p>
+            <div class="price">¥9</div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="combo">
+          <div class="thumb"><img src="../images/combo.svg" alt="元气单人套餐 / Solo energy combo"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Combos">超值套餐</span>
+            <h3 data-en="Solo Energy Combo">元气单人套餐</h3>
+            <p data-en="Any burger + medium fries + sparkling cooler. Save ¥9.">任选汉堡 1 个 + 黄金脆薯（中）+ 冰爽气泡饮，立省 9 元。</p>
+            <div class="price" data-en="¥35 <small>was ¥44</small>">¥35 <small>原价 ¥44</small></div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="combo">
+          <div class="thumb"><img src="../images/combo.svg" alt="热浪双人分享餐 / Share combo for two"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Combos">超值套餐</span>
+            <h3 data-en="Share Combo for Two">热浪双人分享餐</h3>
+            <p data-en="2 burgers + large fries + 4 spicy wings + 2 drinks. Perfect for gatherings.">汉堡 2 个 + 大薯 + 香辣鸡翅 4 只 + 饮品 2 杯，聚会首选。</p>
+            <div class="price" data-en="¥88 <small>was ¥108</small>">¥88 <small>原价 ¥108</small></div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="drink">
+          <div class="thumb"><img src="../images/drink.svg" alt="手作柠檬茶 / Handmade lemon tea"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Drinks">冰爽饮品</span>
+            <h3 data-en="Handmade Lemon Tea">手作柠檬茶</h3>
+            <p data-en="Fresh lemons hand-smashed, tea brewed daily, sweetness adjustable.">鲜柠檬现捶，茶底当日现煮，甜度可调。</p>
+            <div class="price">¥11</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="promo reveal">
+        <div>
+          <h2 data-en="Wondering how our signature burger is made?">想知道招牌汉堡是怎么做出来的？</h2>
+          <p data-en="Click the button below to visit the dedicated page of the Double Cheese Beef Burger (secondary page).">点击下方按钮，进入"双层芝士牛肉堡"的专属详情页（二级页面）。</p>
+        </div>
+        <a class="btn btn-primary" href="burger.html" data-en="Open Burger Page">进入汉堡详情页</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 data-en="HotWave Kitchen">热浪快厨 HotWave Kitchen</h4>
+          <p data-en="A burst of warmth, a full tank of energy. A street kitchen cooking everything fresh, making every fast meal worth looking forward to.">一口热浪，元气满格。新鲜现做的街头快厨房，让每一顿快餐都值得期待。</p>
+        </div>
+        <div>
+          <h4 data-en="Quick Links">快速导航</h4>
+          <ul>
+            <li><a href="../index.html" data-en="Home">首页</a></li>
+            <li><a href="menu.html" data-en="Menu">招牌菜单</a></li>
+            <li><a href="store.html" data-en="Stores &amp; Delivery">门店与配送</a></li>
+            <li><a href="feedback.html" data-en="Feedback &amp; Suggestions">顾客反馈 / 建议</a></li>
+            <li><a href="about.html" data-en="About Us / Site Guide">关于我们 / 网站说明</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-en="Contact Us">联系我们</h4>
+          <ul>
+            <li data-en="Order by phone: 0771-88886666">订餐电话：0771-88886666</li>
+            <li data-en="Email: hello@hotwave.example">客服邮箱：hello@hotwave.example</li>
+            <li data-en="Opening hours: 10:00 - 22:00">营业时间：10:00 - 22:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-slogan" data-en="A BURST OF WARMTH, FULL ENERGY">一口热浪，元气满格</div>
+      <div class="footer-bottom">
+        © <span id="year">2026</span> <span data-en="HotWave Kitchen · Course project of &quot;Front-end Enterprise Project Practice&quot;. Original design — please cite the source when reusing.">热浪快厨 HotWave Kitchen · 本站为《前端企业项目实践》课程作品，原创设计，转载请注明出处</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="回到顶部">↑</button>
+  <script src="../js/main.js"></script>
+</body>
+</html>

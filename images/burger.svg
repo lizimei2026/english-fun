@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" width="320" height="300">
+  <!-- 热浪招牌汉堡 -->
+  <ellipse cx="160" cy="272" rx="128" ry="18" fill="rgba(120,30,10,0.18)"/>
+  <!-- 上层面包 -->
+  <path d="M40 118c0-52 54-88 120-88s120 36 120 88z" fill="#f4a340"/>
+  <path d="M40 118c0-52 54-88 120-88s120 36 120 88z" fill="none" stroke="#d98429" stroke-width="5"/>
+  <circle cx="100" cy="76" r="6" fill="#fff1d6"/>
+  <circle cx="150" cy="58" r="6" fill="#fff1d6"/>
+  <circle cx="205" cy="70" r="6" fill="#fff1d6"/>
+  <circle cx="240" cy="92" r="6" fill="#fff1d6"/>
+  <circle cx="75" cy="102" r="6" fill="#fff1d6"/>
+  <!-- 生菜 -->
+  <path d="M34 124c10 14 26-8 40 4s26-10 42 2 30-10 46 2 28-10 44 2 30-10 46 2 26-8 34 4v12c-12 12-28-6-42 4s-30-8-46 2-28-8-44 2-30-8-46 2-26-8-40 4z" fill="#7fb069"/>
+  <!-- 番茄 -->
+  <rect x="42" y="152" width="236" height="22" rx="11" fill="#e63946"/>
+  <!-- 芝士 -->
+  <path d="M38 178h244l-22 24-28-16-30 18-30-18-30 18-30-18-28 16z" fill="#ffcb3d"/>
+  <!-- 肉饼 -->
+  <rect x="46" y="206" width="228" height="32" rx="15" fill="#8c5a3c"/>
+  <!-- 下层面包 -->
+  <path d="M44 242h232c0 20-18 32-46 32H90c-28 0-46-12-46-32z" fill="#f4a340"/>
+  <path d="M44 242h232c0 20-18 32-46 32H90c-28 0-46-12-46-32z" fill="none" stroke="#d98429" stroke-width="5"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- 黄金薯条 -->
+  <g>
+    <rect x="66" y="24" width="16" height="86" rx="6" fill="#ffcb3d"/>
+    <rect x="92" y="12" width="16" height="98" rx="6" fill="#ffd968"/>
+    <rect x="118" y="28" width="16" height="82" rx="6" fill="#ffcb3d"/>
+  </g>
+  <!-- 薯条盒 -->
+  <path d="M52 104h96l-12 76c-1 7-7 12-14 12H78c-7 0-13-5-14-12z" fill="#e63946"/>
+  <path d="M52 104h96l-3 20H55z" fill="#b7202c"/>
+  <rect x="82" y="130" width="36" height="26" rx="8" fill="#fff6e8"/>
+  <path d="M92 143h16M100 135v16" stroke="#e63946" stroke-width="5" stroke-linecap="round"/>
+</svg>

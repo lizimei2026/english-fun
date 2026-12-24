@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-en-title="Feedback & Suggestions - HotWave Kitchen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="热浪快厨顾客反馈与建议：欢迎留下您的表扬、建议或投诉，我们会在 1-2 个工作日内回复。">
+  <title>顾客反馈 - 关于我们 - 热浪快厨 HotWave Kitchen</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../images/logo.svg" alt="热浪快厨标志">
+        <span data-en="HotWave Kitchen<small>HOTWAVE KITCHEN</small>">热浪快厨<small>HOTWAVE KITCHEN</small></span>
+      </a>
+      <button class="lang-btn" id="langBtn" aria-label="切换语言 / Switch language">EN</button>
+      <button class="nav-toggle" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="../index.html" data-en="Home">首页</a>
+        <a href="menu.html" data-en="Menu">招牌菜单</a>
+        <a href="store.html" data-en="Stores &amp; Delivery">门店与配送</a>
+        <a href="feedback.html" data-en="Feedback">用户反馈</a>
+        <a href="about.html" data-en="About Us">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 面包屑：体现二级页面层级（隶属于"关于我们"） -->
+  <div class="container breadcrumb">
+    <a href="../index.html" data-en="Home">首页</a> &gt; <a href="about.html" data-en="About Us">关于我们</a> &gt; <span data-en="Feedback &amp; Suggestions">顾客反馈 / 建议</span>
+  </div>
+
+  <!-- 页面头（大屏横幅） -->
+  <section class="detail-hero">
+    <div class="container">
+      <div>
+        <h1 data-en="Feedback &amp; Suggestions">顾客反馈 / 建议</h1>
+        <p class="lead" data-en="Like the taste? Not happy with something? Have a great idea? Leave us a message — every feedback is read by our store manager and answered within 1-2 business days.">好吃想夸、不满意想吐槽、有好点子想分享？欢迎留言 —— 每一条反馈都会被店长亲自阅读，
+           并在 1-2 个工作日内回复。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#feedbackForm" data-en="Fill the Form">填写反馈表</a>
+          <a class="btn btn-ghost" href="store.html" data-en="Store Info">门店信息</a>
+        </div>
+      </div>
+      <div class="detail-art">
+        <img src="../images/combo.svg" alt="顾客反馈插画 / Feedback illustration">
+      </div>
+    </div>
+  </section>
+
+  <!-- 反馈表单 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2 data-en="Tell Us What You Think">把想法告诉我们</h2>
+        <p data-en="Fields marked with * are required">带 * 的为必填项</p>
+        <div class="bar"></div>
+      </div>
+
+      <div class="form-card reveal">
+        <h3 data-en="Customer Feedback Form">顾客反馈表</h3>
+        <form id="feedbackForm" novalidate>
+          <div class="grid" style="gap: 0 28px;">
+            <div class="form-group">
+              <label for="fbName" data-en="Name <span class=&quot;required&quot;>*</span>">姓名 <span class="required">*</span></label>
+              <input type="text" id="fbName" name="fbName" maxlength="20"
+                     placeholder="怎么称呼您"
+                     data-en-ph="How should we address you">
+            </div>
+            <div class="form-group">
+              <label for="fbContact" data-en="Phone / Email <span class=&quot;required&quot;>*</span>">联系方式 <span class="required">*</span></label>
+              <input type="text" id="fbContact" name="fbContact" maxlength="50"
+                     placeholder="手机号或邮箱，方便回复您"
+                     data-en-ph="Phone number or email so we can reply">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-en="Feedback Type <span class=&quot;required&quot;>*</span>">反馈类型 <span class="required">*</span></label>
+            <div class="chip-group">
+              <input type="radio" id="fbType1" name="fbType" value="praise">
+              <label for="fbType1" data-en="Praise">表扬</label>
+              <input type="radio" id="fbType2" name="fbType" value="suggestion">
+              <label for="fbType2" data-en="Suggestion">建议</label>
+              <input type="radio" id="fbType3" name="fbType" value="complaint">
+              <label for="fbType3" data-en="Complaint">投诉</label>
+              <input type="radio" id="fbType4" name="fbType" value="other">
+              <label for="fbType4" data-en="Other">其它</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-en="Overall Rating (optional)">总体评分（选填）</label>
+            <div class="stars">
+              <input type="radio" id="star5" name="fbRating" value="5">
+              <label for="star5" title="5 星 / 5 stars">★</label>
+              <input type="radio" id="star4" name="fbRating" value="4">
+              <label for="star4" title="4 星 / 4 stars">★</label>
+              <input type="radio" id="star3" name="fbRating" value="3">
+              <label for="star3" title="3 星 / 3 stars">★</label>
+              <input type="radio" id="star2" name="fbRating" value="2">
+              <label for="star2" title="2 星 / 2 stars">★</label>
+              <input type="radio" id="star1" name="fbRating" value="1">
+              <label for="star1" title="1 星 / 1 star">★</label>
+            </div>
+            <div class="form-hint" data-en="Click the stars to rate — 5 stars means you loved it">点击星星打分，5 星为非常满意</div>
+          </div>
+
+          <div class="form-group">
+            <label for="fbContent" data-en="Your Message <span class=&quot;required&quot;>*</span>">反馈内容 <span class="required">*</span></label>
+            <textarea id="fbContent" name="fbContent" maxlength="500"
+                      placeholder="请具体描述您的建议或问题（至少 10 个字），例如菜品口味、出餐速度、服务态度、门店环境等"
+                      data-en-ph="Please describe your suggestion or issue in at least 10 characters — taste, speed, service, environment, etc."></textarea>
+            <div class="form-hint" data-en="10-500 characters">10 - 500 字</div>
+          </div>
+
+          <div class="form-group">
+            <label class="agree">
+              <input type="checkbox" id="fbAgree">
+              <span data-en="I agree that HotWave Kitchen may use the contact information above to reply to this feedback."><span>我同意热浪快厨使用以上联系方式回复本次反馈。</span></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" data-en="Submit Feedback">提交反馈</button>
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 反馈渠道与流程 -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="grid">
+        <div class="doc-block reveal">
+          <h3 data-en="Other Ways to Reach Us">其它反馈渠道</h3>
+          <ul class="side-list">
+            <li data-en="<strong>Customer hotline</strong>: 0771-88886666 (10:00 - 22:00)"><strong>客服热线</strong>：0771-88886666（10:00 - 22:00）</li>
+            <li data-en="<strong>Email</strong>: hello@hotwave.example"><strong>客服邮箱</strong>：hello@hotwave.example</li>
+            <li data-en="<strong>In store</strong>: scan the QR code at the counter or tell any staff member"><strong>到店反馈</strong>：扫描收银台二维码，或直接告诉任意店员</li>
+          </ul>
+        </div>
+        <div class="doc-block reveal">
+          <h3 data-en="How We Handle Feedback">反馈处理流程</h3>
+          <ul class="side-list">
+            <li data-en="<strong>Step 1</strong>: the store manager reads every feedback within 24 hours"><strong>第一步</strong>：店长 24 小时内阅读并登记每一条反馈</li>
+            <li data-en="<strong>Step 2</strong>: we reply within 1-2 business days via phone or email"><strong>第二步</strong>：1-2 个工作日内电话或邮件回复处理结果</li>
+            <li data-en="<strong>Step 3</strong>: adopted suggestions appear on the menu or in store within one month"><strong>第三步</strong>：被采纳的建议，一个月内在菜单或门店落地</li>
+          </ul>
+        </div>
+        <div class="doc-block reveal">
+          <h3 data-en="Frequently Asked Questions">常见问题</h3>
+          <ul class="side-list">
+            <li data-en="<strong>Is my information safe?</strong> Yes — used only to reply to you, never shared."><strong>我的信息会泄露吗？</strong>不会，仅用于回复，绝不对外提供。</li>
+            <li data-en="<strong>Is this a real order form?</strong> No — this is a static demo site; please order by phone or in store."><strong>反馈表能点餐吗？</strong>不能，本站为演示站点，点餐请电话或到店。</li>
+            <li data-en="<strong>Ugly about a wrong order?</strong> Choose &quot;Complaint&quot; — we prioritize these."><strong>送错餐怎么办？</strong>请选择"投诉"类型，我们会优先处理。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 data-en="HotWave Kitchen">热浪快厨 HotWave Kitchen</h4>
+          <p data-en="A burst of warmth, a full tank of energy. A street kitchen cooking everything fresh, making every fast meal worth looking forward to.">一口热浪，元气满格。新鲜现做的街头快厨房，让每一顿快餐都值得期待。</p>
+        </div>
+        <div>
+          <h4 data-en="Quick Links">快速导航</h4>
+          <ul>
+            <li><a href="../index.html" data-en="Home">首页</a></li>
+            <li><a href="menu.html" data-en="Menu">招牌菜单</a></li>
+            <li><a href="store.html" data-en="Stores &amp; Delivery">门店与配送</a></li>
+            <li><a href="feedback.html" data-en="Feedback &amp; Suggestions">顾客反馈 / 建议</a></li>
+            <li><a href="about.html" data-en="About Us / Site Guide">关于我们 / 网站说明</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-en="Contact Us">联系我们</h4>
+          <ul>
+            <li data-en="Order by phone: 0771-88886666">订餐电话：0771-88886666</li>
+            <li data-en="Email: hello@hotwave.example">客服邮箱：hello@hotwave.example</li>
+            <li data-en="Opening hours: 10:00 - 22:00">营业时间：10:00 - 22:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-slogan" data-en="A BURST OF WARMTH, FULL ENERGY">一口热浪，元气满格</div>
+      <div class="footer-bottom">
+        © <span id="year">2026</span> <span data-en="HotWave Kitchen · Course project of &quot;Front-end Enterprise Project Practice&quot;. Original design — please cite the source when reusing.">热浪快厨 HotWave Kitchen · 本站为《前端企业项目实践》课程作品，原创设计，转载请注明出处</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="回到顶部">↑</button>
+  <script src="../js/main.js"></script>
+</body>
+</html>

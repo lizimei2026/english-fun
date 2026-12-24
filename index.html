@@ -1,328 +1,234 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-en-title="Home - HotWave Kitchen">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>英语趣学</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,sans-serif;background:#F0F7F0;color:#333;min-height:100vh;padding-bottom:80px}
-.nav{background:linear-gradient(135deg,#4CAF50,#66BB6A);padding:16px 20px;color:white;position:sticky;top:0;z-index:100}
-.nav b{font-size:20px}
-.tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;box-shadow:0 -2px 10px rgba(0,0,0,.05);z-index:100}
-.tab-item{text-align:center;cursor:pointer;padding:4px 12px}
-.tab-item.active{color:#4CAF50}
-.tab-icon{font-size:24px;display:block}.tab-text{font-size:12px;color:#999}
-.tab-item.active .tab-text{color:#4CAF50;font-weight:bold}
-.page{display:none;padding:16px}.page.active{display:block}
-.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(76,175,80,.08)}
-.card-title{font-size:16px;font-weight:bold;margin-bottom:12px}
-.greeting{background:linear-gradient(135deg,#4CAF50,#66BB6A);color:#fff;border-radius:16px;padding:24px;margin-bottom:16px}
-.greeting h2{font-size:22px;margin-bottom:8px}.greeting p{opacity:.9;font-size:14px}
-.stats{display:flex;justify-content:space-around;margin-bottom:16px}
-.stat{background:#fff;border-radius:12px;padding:16px;text-align:center;flex:1;margin:0 4px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.stat-num{font-size:28px;font-weight:bold;color:#4CAF50;display:block}.stat-label{font-size:12px;color:#999;margin-top:4px}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.action-btn{background:#fff;border-radius:12px;padding:16px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.action-btn:active{transform:scale(.95)}.action-emoji{font-size:28px;display:block;margin-bottom:6px}.action-text{font-size:12px;color:#666}
-.plants{display:flex;justify-content:space-between}
-.plant{flex:1;text-align:center;padding:12px 8px}.plant-emoji{font-size:36px;display:block;margin-bottom:6px}.plant-name{font-size:12px;color:#666;display:block;margin-bottom:6px}
-.progress-bg{height:8px;background:#E8F5E9;border-radius:4px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#4CAF50,#81C784);border-radius:4px}
-.plant-words{font-size:11px;color:#999;margin-top:4px;display:block}
-.quote{text-align:center;padding:16px}.quote-en{font-size:15px;color:#4CAF50;font-style:italic;line-height:1.6;margin-bottom:8px}.quote-cn{font-size:13px;color:#999}
-.word-card{background:#fff;border-radius:20px;padding:40px 24px;text-align:center;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(76,175,80,.12);margin-bottom:20px;transition:all .3s}
-.word-card.flipped{background:linear-gradient(135deg,#4CAF50,#66BB6A);color:#fff}
-.word-text{font-size:36px;font-weight:bold;margin-bottom:12px}.word-hint{font-size:13px;color:#999}
-.word-card.flipped .word-hint{color:rgba(255,255,255,.8)}.word-meaning{font-size:28px;font-weight:bold;margin-bottom:16px}.word-example{font-size:14px;opacity:.9;line-height:1.6}
-.word-actions{display:flex;gap:12px}.word-actions button{flex:1;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
-.btn-know{background:#4CAF50;color:#fff}.btn-dontknow{background:#FF9800;color:#fff}
-.story-card{display:flex;align-items:center;background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.story-card:active{transform:scale(.98)}.story-emoji{font-size:36px;margin-right:14px}.story-info{flex:1}
-.story-title{font-size:15px;font-weight:bold;display:block}.story-cn{font-size:12px;color:#999;display:block;margin-top:2px}
-.story-meta{display:flex;gap:8px;margin-top:6px}.story-tag{font-size:11px;background:#E8F5E9;color:#4CAF50;padding:2px 8px;border-radius:10px}
-.reading-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:200;flex-direction:column}
-.reading-overlay.active{display:flex}.reading-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #f0f0f0}
-.reading-close{font-size:24px;cursor:pointer;padding:8px}.reading-content{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
-.sentence-box{background:#F0F7F0;border-radius:20px;padding:40px 24px;width:100%;text-align:center}
-.sentence-en{font-size:20px;line-height:1.6;margin-bottom:20px;display:block}.sentence-cn{font-size:15px;color:#666;line-height:1.6}
-.reading-footer{padding:16px 20px;border-top:1px solid #f0f0f0;text-align:center}
-.page-info{font-size:13px;color:#999;margin-bottom:12px}.reading-btns{display:flex;gap:12px}
-.reading-btns button{flex:1;padding:12px;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}
-.btn-prev{background:#f5f5f5;color:#666}.btn-next{background:#4CAF50;color:#fff}
-.start-btn{background:linear-gradient(135deg,#4CAF50,#66BB6A);color:#fff;border:none;border-radius:50px;padding:14px 48px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 6px 20px rgba(76,175,80,.3)}
-.quiz-card{background:#fff;border-radius:16px;padding:24px;margin-bottom:16px}
-.quiz-header{display:flex;justify-content:space-between;margin-bottom:20px}.quiz-progress{font-size:14px;color:#666}.quiz-score{font-size:14px;color:#4CAF50;font-weight:bold}
-.quiz-question{font-size:17px;font-weight:bold;line-height:1.6;margin-bottom:20px}
-.option{display:flex;align-items:center;padding:14px;background:#f5f5f5;border-radius:12px;margin-bottom:10px;cursor:pointer;border:3px solid transparent}
-.option.selected{border-color:#4CAF50;background:#E8F5E9}.option.wrong{border-color:#F44336;background:#FFEBEE}
-.option-letter{width:32px;height:32px;border-radius:50%;background:#4CAF50;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;margin-right:12px;flex-shrink:0}
-.option-text{font-size:15px}.complete-card{text-align:center;padding:40px 20px}
-.complete-emoji{font-size:64px;display:block;margin-bottom:16px}.complete-title{font-size:24px;font-weight:bold;color:#4CAF50;display:block;margin-bottom:20px}
-.user-card{background:linear-gradient(135deg,#4CAF50,#66BB6A);border-radius:16px;padding:30px;text-align:center;color:#fff;margin-bottom:16px}
-.user-avatar{font-size:56px;display:block;margin-bottom:8px}.user-name{font-size:20px;font-weight:bold;display:block;margin-bottom:4px}.user-desc{font-size:13px;opacity:.9}
-.achievements{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.achievement{text-align:center;padding:12px 8px;background:#f5f5f5;border-radius:12px}.achievement.unlocked{background:#E8F5E9}.achievement.locked{opacity:.5}
-.achievement-emoji{font-size:24px;display:block;margin-bottom:4px}.achievement-name{font-size:12px;font-weight:bold;display:block}.achievement-desc{font-size:10px;color:#999;display:block}
-.chart{display:flex;align-items:flex-end;justify-content:space-around;height:120px;padding:12px 0}
-.bar-wrap{display:flex;flex-direction:column;align-items:center}.bar{width:28px;background:linear-gradient(180deg,#4CAF50,#81C784);border-radius:6px 6px 0 0;min-height:4px}
-.bar-label{font-size:11px;color:#666;margin-top:6px}.bar-val{font-size:10px;color:#999;margin-top:2px}
-.section-title{font-size:16px;font-weight:bold;margin-bottom:12px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="热浪快厨 HotWave Kitchen —— 新鲜现做的街头快厨房，主打手作汉堡、黄金小食与冰爽饮品。">
+  <title>首页 - 热浪快厨 HotWave Kitchen</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="nav"><b>🌱 英语趣学</b></div>
-<div class="page active" id="page-home">
-<div class="greeting"><h2 id="greet">早上好</h2><p>今天也要好好学习哦 💪</p></div>
-<div class="stats"><div class="stat"><span class="stat-num" id="s-t">0</span><span class="stat-label">今日单词</span></div><div class="stat"><span class="stat-num" id="s-s">0</span><span class="stat-label">连续天数</span></div><div class="stat"><span class="stat-num" id="s-a">0</span><span class="stat-label">累计单词</span></div></div>
-<div class="card"><div class="card-title">🌱 我的花园</div><div class="plants" id="pbox"></div></div>
-<div class="actions"><div class="action-btn" onclick="go('vocabulary')"><span class="action-emoji">📖</span><span class="action-text">背单词</span></div><div class="action-btn" onclick="go('story')"><span class="action-emoji">📚</span><span class="action-text">读故事</span></div><div class="action-btn" onclick="go('daily')"><span class="action-emoji">🎯</span><span class="action-text">每日挑战</span></div><div class="action-btn" onclick="go('profile')"><span class="action-emoji">📊</span><span class="action-text">我的</span></div></div>
-<div class="card"><div class="card-title">💡 每日一句</div><div class="quote"><div class="quote-en">"The more you read, the more things you will know."</div><div class="quote-cn">你读的书越多，你知道的事情就越多。</div></div></div></div>
-<div class="page" id="page-vocabulary">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><div style="flex:1;height:10px;background:#E8F5E9;border-radius:5px;overflow:hidden"><div id="vbar" style="height:100%;background:linear-gradient(90deg,#4CAF50,#81C784);border-radius:5px;width:0%;transition:width .3s"></div></div><span id="vcnt" style="font-size:13px;color:#666">1/10</span></div>
-<div id="v-done" style="display:none"><div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:64px">🎉</div><div style="font-size:22px;font-weight:bold;color:#4CAF50;margin:16px 0 8px">学习完成！</div><div style="color:#999;margin-bottom:24px">太棒了，继续加油！</div><div style="display:flex;justify-content:center;gap:20px;margin-bottom:24px"><div style="background:#E8F5E9;padding:16px 24px;border-radius:12px;text-align:center"><div style="font-size:28px;font-weight:bold;color:#4CAF50" id="vk">0</div><div style="font-size:12px;color:#666">已掌握</div></div><div style="background:#FFF3E0;padding:16px 24px;border-radius:12px;text-align:center"><div style="font-size:28px;font-weight:bold;color:#FF9800" id="vu">0</div><div style="font-size:12px;color:#666">需复习</div></div></div><button class="start-btn" onclick="initV()">再来一轮</button></div></div>
-<div id="v-active"><div class="word-card" id="wcard" onclick="flipW()"><div id="wf"><div class="word-text" id="ww"></div><div class="word-hint">点击翻转查看释义</div></div><div id="wbk" style="display:none"><div class="word-meaning" id="wm2"></div><div class="word-example" id="we2"></div></div></div><div class="word-actions" id="wacts" style="display:none"><button class="btn-know" onclick="mW(1)">认识 👍</button><button class="btn-dontknow" onclick="mW(0)">不认识 👎</button></div></div></div>
-<div class="page" id="page-story"><div class="section-title">📚 情景故事闯关</div><div id="slist"></div></div>
-<div class="reading-overlay" id="roverlay"><div class="reading-header"><span style="font-weight:bold" id="rtitle"></span><span class="reading-close" onclick="closeR()">✕</span></div><div class="reading-content"><div class="sentence-box"><span class="sentence-en" id="sen"></span><span class="sentence-cn" id="scn"></span></div></div><div class="reading-footer"><div class="page-info" id="pinfo"></div><div class="reading-btns"><button class="btn-prev" onclick="prevS()">上一句</button><button class="btn-next" id="btnNext" onclick="nextS()">下一句</button></div></div></div>
-<div class="page" id="page-daily">
-<div id="d-intro"><div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:64px">🎯</div><div style="font-size:22px;font-weight:bold;margin:16px 0 8px">每日英语挑战</div><div style="color:#999;margin-bottom:30px">每天5分钟，轻松学英语</div><div style="display:flex;justify-content:space-around;margin-bottom:30px"><div style="text-align:center"><div style="font-size:24px">📝</div><div style="font-size:12px;color:#666">5道精选题</div></div><div style="text-align:center"><div style="font-size:24px">⏱️</div><div style="font-size:12px;color:#666">限时5分钟</div></div><div style="text-align:center"><div style="font-size:24px">🏆</div><div style="font-size:12px;color:#666">挑战最高分</div></div></div><button class="start-btn" onclick="startQ()">开始挑战</button></div></div>
-<div id="d-quiz" style="display:none"><div class="quiz-card"><div class="quiz-header"><span class="quiz-progress" id="qprog"></span><span class="quiz-score" id="qscore"></span></div><div class="quiz-question" id="qqq"></div><div id="qopts"></div></div></div>
-<div id="d-done" style="display:none"><div class="card complete-card"><div class="complete-emoji" id="d-emoji">🏆</div><div class="complete-title">挑战完成！</div><div><span style="font-size:56px;font-weight:bold;color:#4CAF50" id="d-score">0</span><span style="font-size:16px;color:#999"> 分</span></div><div style="color:#666;margin:16px 0" id="d-msg"></div><div style="margin-bottom:24px"><span style="font-size:16px;color:#FF9800;font-weight:bold">🔥 连续学习 <span id="d-streak">0</span> 天</span></div><button class="start-btn" onclick="resetD()">再来一次</button></div></div></div>
-<div class="page" id="page-profile">
-<div class="user-card"><span class="user-avatar">😊</span><span class="user-name">英语学习者</span><span class="user-desc">坚持学习，每天进步一点点</span></div>
-<div class="card"><div class="stats"><div class="stat"><span class="stat-num" id="p-total">0</span><span class="stat-label">总单词量</span></div><div class="stat"><span class="stat-num" id="p-streak">0</span><span class="stat-label">连续天数</span></div></div></div>
-<div class="card"><div class="card-title">📊 本周学习</div><div class="chart" id="wchart"></div></div>
-<div class="card"><div class="card-title">🏆 成就徽章</div><div class="achievements" id="achs"></div></div></div>
-<div class="tabbar"><div class="tab-item active" onclick="go('home')"><span class="tab-icon">🏠</span><span class="tab-text">首页</span></div><div class="tab-item" onclick="go('vocabulary')"><span class="tab-icon">📖</span><span class="tab-text">单词</span></div><div class="tab-item" onclick="go('story')"><span class="tab-icon">📚</span><span class="tab-text">故事</span></div><div class="tab-item" onclick="go('daily')"><span class="tab-icon">🎯</span><span class="tab-text">挑战</span></div><div class="tab-item" onclick="go('profile')"><span class="tab-icon">👤</span><span class="tab-text">我的</span></div></div>
-<script>
-var W=[
-{w:'abandon',m:'放弃',e:'He abandoned his plan.'},
-{w:'ability',m:'能力',e:'She has the ability.'},
-{w:'absolute',m:'绝对的',e:'Trust is absolute.'},
-{w:'abstract',m:'抽象的',e:'Art can be abstract.'},
-{w:'academic',m:'学术的',e:'Academic research.'},
-{w:'accomplish',m:'完成',e:'She accomplished her goal.'},
-{w:'accurate',m:'准确的',e:'The data is accurate.'},
-{w:'achieve',m:'实现',e:'He achieved success.'},
-{w:'adapt',m:'适应',e:'We must adapt.'},
-{w:'adequate',m:'足够的',e:'Food is adequate.'},
-{w:'admire',m:'钦佩',e:'I admire you.'},
-{w:'adopt',m:'采纳',e:'They adopted new methods.'},
-{w:'advance',m:'进步',e:'Technology advances.'},
-{w:'advantage',m:'优势',e:'This is an advantage.'},
-{w:'affect',m:'影响',e:'Weather affects mood.'},
-{w:'afford',m:'负担得起',e:'I can afford this.'},
-{w:'analyze',m:'分析',e:'Analyze the data.'},
-{w:'ancient',m:'古代的',e:'Ancient history.'},
-{w:'annual',m:'年度的',e:'Annual report.'},
-{w:'apparent',m:'明显的',e:'The truth is apparent.'},
-{w:'approach',m:'方法',e:'Try a new approach.'},
-{w:'appropriate',m:'合适的',e:'Wear appropriate clothes.'},
-{w:'atmosphere',m:'气氛',e:'The atmosphere was warm.'},
-{w:'attitude',m:'态度',e:'A positive attitude.'},
-{w:'authority',m:'权威',e:'She is an authority.'},
-{w:'available',m:'可用的',e:'Is this available?'},
-{w:'balance',m:'平衡',e:'Work-life balance.'},
-{w:'barrier',m:'障碍',e:'Language is a barrier.'},
-{w:'benefit',m:'好处',e:'Exercise has benefits.'},
-{w:'budget',m:'预算',e:'Stay within budget.'},
-{w:'capable',m:'有能力的',e:'She is capable.'},
-{w:'community',m:'社区',e:'The community is active.'},
-{w:'compete',m:'竞争',e:'Companies compete.'},
-{w:'complex',m:'复杂的',e:'The problem is complex.'},
-{w:'confident',m:'自信的',e:'She is confident.'},
-{w:'consequence',m:'后果',e:'Consider the consequences.'},
-{w:'convenient',m:'方便的',e:'This is convenient.'},
-{w:'create',m:'创造',e:'She created a masterpiece.'},
-{w:'curious',m:'好奇的',e:'Children are curious.'},
-{w:'debate',m:'辩论',e:'The debate was heated.'},
-{w:'decline',m:'下降',e:'Sales declined.'},
-{w:'define',m:'定义',e:'Define success.'},
-{w:'demand',m:'需求',e:'There is high demand.'},
-{w:'design',m:'设计',e:'The design is beautiful.'},
-{w:'digital',m:'数字的',e:'The digital age.'},
-{w:'efficient',m:'高效的',e:'This is efficient.'},
-{w:'element',m:'元素',e:'Water is an element.'},
-{w:'emerge',m:'出现',e:'Trends emerge.'},
-{w:'encourage',m:'鼓励',e:'Teachers encourage students.'},
-{w:'energy',m:'能量',e:'Renewable energy.'},
-{w:'environment',m:'环境',e:'Protect the environment.'},
-{w:'essential',m:'必要的',e:'Water is essential.'},
-{w:'evidence',m:'证据',e:'There is evidence.'},
-{w:'excellent',m:'优秀的',e:'Excellent work!'},
-{w:'exchange',m:'交换',e:'Exchange ideas.'},
-{w:'expand',m:'扩展',e:'Expand your business.'},
-{w:'expert',m:'专家',e:'She is an expert.'},
-{w:'explore',m:'探索',e:'Explore new ideas.'},
-{w:'express',m:'表达',e:'Express your feelings.'},
-{w:'facility',m:'设施',e:'Modern facilities.'},
-{w:'factor',m:'因素',e:'Cost is a factor.'},
-{w:'feature',m:'特征',e:'Main features.'},
-{w:'focus',m:'专注',e:'Focus on goals.'},
-{w:'function',m:'功能',e:'What function?'},
-{w:'generate',m:'产生',e:'Generate electricity.'},
-{w:'global',m:'全球的',e:'Global issue.'},
-{w:'guarantee',m:'保证',e:'We guarantee quality.'},
-{w:'horizon',m:'地平线',e:'Expand horizons.'},
-{w:'ignore',m:'忽略',e:'Do not ignore warnings.'},
-{w:'illustrate',m:'说明',e:'Illustrate with examples.'},
-{w:'impact',m:'影响',e:'Big impact.'},
-{w:'improve',m:'改善',e:'Improve skills.'},
-{w:'incredible',m:'难以置信的',e:'Incredible view.'},
-{w:'independent',m:'独立的',e:'Be independent.'},
-{w:'indicate',m:'表明',e:'Data indicates growth.'},
-{w:'influence',m:'影响',e:'Parents influence children.'},
-{w:'innovation',m:'创新',e:'Innovation drives progress.'},
-{w:'inspire',m:'激励',e:'Great leaders inspire.'},
-{w:'intelligent',m:'聪明的',e:'She is intelligent.'},
-{w:'knowledge',m:'知识',e:'Knowledge is power.'},
-{w:'landscape',m:'风景',e:'Beautiful landscape.'},
-{w:'launch',m:'发布',e:'Launch a product.'},
-{w:'maintain',m:'维护',e:'Maintain quality.'},
-{w:'manufacture',m:'制造',e:'Manufacture cars.'},
-{w:'mental',m:'精神的',e:'Mental health.'},
-{w:'method',m:'方法',e:'What method?'},
-{w:'monitor',m:'监控',e:'Monitor the situation.'},
-{w:'motivation',m:'动力',e:'What is your motivation?'},
-{w:'negotiate',m:'谈判',e:'Negotiate a deal.'},
-{w:'objective',m:'目标',e:'What is your objective?'},
-{w:'obvious',m:'明显的',e:'The answer is obvious.'},
-{w:'occur',m:'发生',e:'Accidents occur.'},
-{w:'optimistic',m:'乐观的',e:'Be optimistic.'},
-{w:'option',m:'选择',e:'What options?'},
-{w:'participate',m:'参加',e:'Participate in events.'},
-{w:'phenomenon',m:'现象',e:'Natural phenomenon.'},
-{w:'pioneer',m:'先驱',e:'A pioneer.'},
-{w:'policy',m:'政策',e:'Company policy.'},
-{w:'pollution',m:'污染',e:'Air pollution.'},
-{w:'popular',m:'流行的',e:'Very popular.'},
-{w:'population',m:'人口',e:'Growing population.'},
-{w:'positive',m:'积极的',e:'Stay positive.'},
-{w:'potential',m:'潜力',e:'Great potential.'},
-{w:'precise',m:'精确的',e:'Precise instructions.'},
-{w:'predict',m:'预测',e:'Predict changes.'},
-{w:'preserve',m:'保护',e:'Preserve culture.'},
-{w:'professional',m:'专业的',e:'Very professional.'},
-{w:'promote',m:'推广',e:'Promote healthy living.'},
-{w:'property',m:'财产',e:'Protect property.'},
-{w:'propose',m:'提议',e:'Propose a new idea.'},
-{w:'provide',m:'提供',e:'Provide services.'},
-{w:'purchase',m:'购买',e:'Purchase items.'},
-{w:'pursue',m:'追求',e:'Pursue dreams.'},
-{w:'quality',m:'质量',e:'Quality matters.'},
-{w:'quantity',m:'数量',e:'What quantity?'},
-{w:'radical',m:'根本的',e:'Radical changes.'},
-{w:'random',m:'随机的',e:'Random number.'},
-{w:'rapid',m:'快速的',e:'Rapid change.'},
-{w:'react',m:'反应',e:'How to react?'},
-{w:'reasonable',m:'合理的',e:'Reasonable price.'},
-{w:'recognize',m:'认识',e:'Recognize this person.'},
-{w:'recommend',m:'推荐',e:'Recommend this book.'},
-{w:'recover',m:'恢复',e:'Recover from illness.'},
-{w:'reduce',m:'减少',e:'Reduce costs.'},
-{w:'reflect',m:'反映',e:'Reflect our values.'},
-{w:'reform',m:'改革',e:'Education reform.'},
-{w:'region',m:'地区',e:'This region.'},
-{w:'register',m:'注册',e:'Register for event.'},
-{w:'reject',m:'拒绝',e:'Reject the proposal.'},
-{w:'release',m:'发布',e:'Release a product.'},
-{w:'relevant',m:'相关的',e:'Relevant to discussion.'},
-{w:'rely',m:'依赖',e:'Do not rely on others.'},
-{w:'remark',m:'评论',e:'Interesting remark.'},
-{w:'remove',m:'移除',e:'Remove this item.'},
-{w:'replace',m:'替换',e:'Replace this.'},
-{w:'represent',m:'代表',e:'Represent the company.'},
-{w:'require',m:'要求',e:'Requires more effort.'},
-{w:'research',m:'研究',e:'Scientific research.'},
-{w:'resolve',m:'解决',e:'Resolve this issue.'},
-{w:'resource',m:'资源',e:'Precious resource.'},
-{w:'respond',m:'回应',e:'Respond to email.'},
-{w:'restore',m:'恢复',e:'Restore the building.'},
-{w:'restrict',m:'限制',e:'Access is restricted.'},
-{w:'reveal',m:'揭示',e:'Reveal new findings.'},
-{w:'revenue',m:'收入',e:'High revenue.'},
-{w:'revolution',m:'革命',e:'Industrial revolution.'},
-{w:'reward',m:'奖励',e:'Hard work brings rewards.'},
-{w:'routine',m:'日常',e:'Daily routine.'},
-{w:'rural',m:'农村的',e:'Rural area.'},
-{w:'sacrifice',m:'牺牲',e:'Parents sacrifice.'},
-{w:'schedule',m:'日程',e:'What is your schedule?'},
-{w:'secure',m:'安全的',e:'Is this secure?'},
-{w:'seek',m:'寻找',e:'Seek knowledge.'},
-{w:'select',m:'选择',e:'Select an option.'},
-{w:'sequence',m:'顺序',e:'Right sequence.'},
-{w:'significant',m:'重要的',e:'Significant discovery.'},
-{w:'similar',m:'相似的',e:'Very similar.'},
-{w:'solution',m:'解决方案',e:'We found a solution.'},
-{w:'specific',m:'具体的',e:'Specific details.'},
-{w:'strategy',m:'策略',e:'Good strategy.'},
-{w:'strengthen',m:'加强',e:'Strengthen the team.'},
-{w:'struggle',m:'挣扎',e:'He struggled.'},
-{w:'substantial',m:'大量的',e:'Substantial progress.'},
-{w:'sufficient',m:'足够的',e:'Sufficient evidence.'},
-{w:'survey',m:'调查',e:'Conducted a survey.'},
-{w:'survive',m:'生存',e:'Survive the challenge.'},
-{w:'symbol',m:'象征',e:'Symbol of peace.'},
-{w:'talent',m:'才华',e:'Great talent.'},
-{w:'target',m:'目标',e:'What is your target?'},
-{w:'task',m:'任务',e:'Complete the task.'},
-{w:'temporary',m:'临时的',e:'Temporary solution.'},
-{w:'tendency',m:'趋势',e:'Growing tendency.'},
-{w:'theme',m:'主题',e:'What is the theme?'},
-{w:'theory',m:'理论',e:'The theory was proven.'},
-{w:'threat',m:'威胁',e:'Climate change is a threat.'},
-{w:'tradition',m:'传统',e:'Family tradition.'},
-{w:'transfer',m:'转移',e:'Transfer files.'},
-{w:'transform',m:'改变',e:'Technology transforms.'},
-{w:'transport',m:'运输',e:'Transport goods.'},
-{w:'tremendous',m:'巨大的',e:'Tremendous effort.'},
-{w:'ultimate',m:'最终的',e:'Ultimate goal.'},
-{w:'unique',m:'独特的',e:'Every person is unique.'},
-{w:'universal',m:'普遍的',e:'Universal truth.'},
-{w:'update',m:'更新',e:'Update the software.'},
-{w:'utilize',m:'利用',e:'Utilize resources.'},
-{w:'valid',m:'有效的',e:'Valid argument.'},
-{w:'valuable',m:'有价值的',e:'Very valuable.'},
-{w:'vary',m:'变化',e:'Opinions vary.'},
-{w:'vast',m:'广阔的',e:'Vast desert.'},
-{w:'vehicle',m:'车辆',e:'Electric vehicles.'},
-{w:'version',m:'版本',e:'What version?'},
-{w:'victim',m:'受害者',e:'Help the victims.'},
-{w:'violence',m:'暴力',e:'Prevent violence.'},
-{w:'vital',m:'至关重要的',e:'Vital for health.'},
-{w:'vivid',m:'生动的',e:'Vivid description.'},
-{w:'voluntary',m:'自愿的',e:'Voluntary work.'},
-{w:'vulnerable',m:'脆弱的',e:'Children are vulnerable.'},
-{w:'welfare',m:'福利',e:'Employee welfare.'},
-{w:'widespread',m:'广泛的',e:'Widespread impact.'},
-{w:'witness',m:'目击者',e:'Were you a witness?'},
-{w:'worthwhile',m:'值得的',e:'Worthwhile effort.'},
-{w:'yield',m:'产量',e:'High yield.'},
-{w:'zealous',m:'热情的',e:'Zealous about work.'}
-];r ST=[{id:1,t:'The Little Prince',tc:'小王子',c:[{en:'Once upon a time, there was a little prince.',cn:'从前，有一个小王子。'},{en:'He lived on a tiny planet with a beautiful rose.',cn:'他住在一个小星球上，那里有一朵美丽的玫瑰。'},{en:'One day, he decided to explore the universe.',cn:'有一天，他决定去探索宇宙。'},{en:'Finally, he came to Earth and met a fox.',cn:'最后，他来到了地球，遇到了一只狐狸。'},{en:'The fox taught him the meaning of friendship.',cn:'狐狸教给他友谊的意义。'},{en:'What is essential is invisible to the eye.',cn:'重要的东西是眼睛看不见的。'}]},{id:2,t:'Cinderella',tc:'灰姑娘',c:[{en:'Cinderella lived with her stepmother.',cn:'灰姑娘和继母住在一起。'},{en:'The prince invited everyone to a ball.',cn:'王子邀请所有人参加舞会。'},{en:'Her fairy godmother gave her a beautiful dress.',cn:'仙女教母给了她一件漂亮的裙子。'},{en:'She danced with the prince all night.',cn:'她和王子跳了一整晚的舞。'},{en:'At midnight, she lost her glass slipper.',cn:'午夜时分，她掉了一只玻璃鞋。'},{en:'The prince found her and they lived happily.',cn:'王子找到了她，他们幸福地生活在一起。'}]},{id:3,t:'The Ugly Duckling',tc:'丑小鸭',c:[{en:'An ugly duckling was born in a farmyard.',cn:'一只丑小鸭在农场出生了。'},{en:'All the other animals laughed at him.',cn:'所有其他动物都嘲笑他。'},{en:'He felt very sad and lonely.',cn:'他感到非常悲伤和孤独。'},{en:'He decided to find a new home.',cn:'他决定去寻找新家。'},{en:'He saw beautiful swans by the lake.',cn:'他在湖边看到了美丽的天鹅。'},{en:'He became a beautiful swan.',cn:'他变成了一只美丽的天鹅。'}]},{id:4,t:'Alice in Wonderland',tc:'爱丽丝梦游仙境',c:[{en:'Alice saw a white rabbit with a pocket watch.',cn:'爱丽丝看到了一只带怀表的白兔。'},{en:'She followed the rabbit down a rabbit hole.',cn:'她跟着兔子跳进了兔子洞。'},{en:'She found herself in a strange wonderland.',cn:'她发现自己在一个奇怪的仙境里。'},{en:'She met the Cheshire Cat.',cn:'她遇到了柴郡猫。'},{en:'She had many adventures.',cn:'她经历了许多冒险。'},{en:'Alice learned to be brave.',cn:'爱丽丝学会了勇敢。'}]},{id:5,t:'The Wizard of Oz',tc:'绿野仙踪',c:[{en:'Dorothy lived on a farm in Kansas.',cn:'多萝西住在堪萨斯的一个农场。'},{en:'A tornado carried her house to Oz.',cn:'龙卷风把她的房子卷到了奥兹国。'},{en:'She met the Scarecrow and Tin Man.',cn:'她遇到了稻草人和铁皮人。'},{en:'They traveled to see the Wizard.',cn:'他们去见魔法师。'},{en:'The Wizard gave them what they had inside.',cn:'魔法师给了他们内心拥有的东西。'},{en:'There is no place like home.',cn:'没有什么地方比得上家。'}]},{id:6,t:'Treasure Island',tc:'金银岛',c:[{en:'Jim Hawkins found a treasure map.',cn:'吉姆发现了藏宝图。'},{en:'He set sail to find treasure.',cn:'他出海寻找宝藏。'},{en:'Long John Silver was on board.',cn:'长约翰·西尔弗在船上。'},{en:'Silver planned to mutiny.',cn:'西尔弗计划叛变。'},{en:'Jim warned the others.',cn:'吉姆警告了其他人。'},{en:'They found the treasure safely.',cn:'他们安全找到了宝藏。'}]}];
-var QQ=[{q:'"abandon" 的中文意思是？',o:['放弃','获得','创造','保护'],a:0},{q:'"ability" 的中文意思是？',o:['义务','能力','机会','责任'],a:1},{q:'"achieve" 的中文意思是？',o:['放弃','接受','实现','拒绝'],a:2},{q:'"adapt" 的中文意思是？',o:['攻击','适应','忽略','放弃'],a:1},{q:'"accurate" 的中文意思是？',o:['错误的','快速的','准确的','模糊的'],a:2}];
-var D=JSON.parse(localStorage.getItem('eng'))||{tw:0,st:0,ls:'',tc:0,pl:[{n:'小绿芽',w:0,mw:10,e:'🌱'},{n:'向日葵',w:0,mw:20,e:'🌻'},{n:'小树苗',w:0,mw:50,e:'🌳'}]};
-function sv(){localStorage.setItem('eng',JSON.stringify(D))}
-function go(n){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById('page-'+n).classList.add('active');document.querySelectorAll('.tab-item').forEach(function(t){t.classList.remove('active')});var ns=['home','vocabulary','story','daily','profile'];document.querySelectorAll('.tab-item')[ns.indexOf(n)].classList.add('active');if(n==='home')rHome();if(n==='vocabulary')initV();if(n==='story')rStories();if(n==='profile')rProfile()}
-function rHome(){var h=new Date().getHours();var g=h<6?'夜深了 🌙':h<12?'早上好，开始学习吧 ☀️':h<14?'中午好 🌤':h<18?'下午好 🌅':'晚上好 🌆';document.getElementById('greet').textContent=g;document.getElementById('s-t').textContent=D.tc;document.getElementById('s-s').textContent=D.st;document.getElementById('s-a').textContent=D.tw;document.getElementById('pbox').innerHTML=D.pl.map(function(p){return '<div class="plant"><span class="plant-emoji">'+p.e+'</span><span class="plant-name">'+p.n+'</span><div class="progress-bg"><div class="progress-fill" style="width:'+p.w/p.mw*100+'%"></div></div><span class="plant-words">'+p.w+'/'+p.mw+'词</span></div>'}).join('')}
-var vw=[],vi=0,vk=0,vu=0;
-function initV(){vw=W.slice().sort(function(){return Math.random()-.5}).slice(0,10);vi=0;vk=0;vu=0;document.getElementById('v-done').style.display='none';document.getElementById('v-active').style.display='block';sWord()}
-function sWord(){document.getElementById('ww').textContent=vw[vi].w;document.getElementById('wm2').textContent=vw[vi].m;document.getElementById('we2').textContent=vw[vi].e;document.getElementById('wcard').classList.remove('flipped');document.getElementById('wf').style.display='block';document.getElementById('wbk').style.display='none';document.getElementById('wacts').style.display='none';document.getElementById('vbar').style.width=vi/vw.length*100+'%';document.getElementById('vcnt').textContent=(vi+1)+'/'+vw.length}
-function flipW(){document.getElementById('wcard').classList.add('flipped');document.getElementById('wf').style.display='none';document.getElementById('wbk').style.display='block';document.getElementById('wacts').style.display='flex'}
-function mW(k){if(k)vk++;else vu++;vi++;if(vi>=vw.length){D.tw+=vk;D.tc+=vk;D.ls=new Date().toDateString();if(D.pl[0].w<D.pl[0].mw)D.pl[0].w+=vk;sv();document.getElementById('v-done').style.display='block';document.getElementById('v-active').style.display='none';document.getElementById('vk').textContent=vk;document.getElementById('vu').textContent=vu;document.getElementById('vbar').style.width='100%'}else sWord()}
-var cs=null,cp=0;
-function rStories(){document.getElementById('slist').innerHTML=ST.map(function(s){return '<div class="story-card" onclick="openS('+s.id+')"><span class="story-emoji">📖</span><div class="story-info"><span class="story-title">'+s.t+'</span><span class="story-cn">'+s.tc+'</span><div class="story-meta"><span class="story-tag">'+s.c.length+'句</span></div></div></div>'}).join('')}
-function openS(id){cs=ST.find(function(s){return s.id===id});cp=0;document.getElementById('rtitle').textContent=cs.t;showS();document.getElementById('roverlay').classList.add('active')}
-function showS(){document.getElementById('sen').textContent=cs.c[cp].en;document.getElementById('scn').textContent=cs.c[cp].cn;document.getElementById('pinfo').textContent=(cp+1)+'/'+cs.c.length;document.getElementById('btnNext').textContent=cp===cs.c.length-1?'完成':'下一句'}
-function prevS(){if(cp>0){cp--;showS()}}
-function nextS(){if(cp<cs.c.length-1){cp++;showS()}else closeR()}
-function closeR(){document.getElementById('roverlay').classList.remove('active')}
-var qi=0,qs=0;
-function startQ(){qi=0;qs=0;document.getElementById('d-intro').style.display='none';document.getElementById('d-quiz').style.display='block';document.getElementById('d-done').style.display='none';showQ()}
-function showQ(){var q=QQ[qi];document.getElementById('qprog').textContent='第 '+(qi+1)+'/'+QQ.length+' 题';document.getElementById('qscore').textContent='得分：'+qs;document.getElementById('qqq').textContent=q.q;document.getElementById('qopts').innerHTML=q.o.map(function(o,i){return '<div class="option" onclick="ans('+i+')"><span class="option-letter">'+['A','B','C','D'][i]+'</span><span class="option-text">'+o+'</span></div>'}).join('')}
-function ans(i){var q=QQ[qi];var opts=document.querySelectorAll('.option');opts.forEach(function(o,j){if(j===q.a)o.classList.add('selected');if(j===i&&j!==q.a)o.classList.add('wrong');o.onclick=null});if(i===q.a)qs+=20;setTimeout(function(){qi++;if(qi>=QQ.length){D.st++;sv();document.getElementById('d-quiz').style.display='none';document.getElementById('d-done').style.display='block';document.getElementById('d-score').textContent=qs;document.getElementById('d-emoji').textContent=qs>=80?'🏆':qs>=60?'🎉':'💪';document.getElementById('d-msg').textContent=qs>=80?'太厉害了！':qs>=60?'很不错！':'继续加油！';document.getElementById('d-streak').textContent=D.st}else showQ()},1500)}
-function resetD(){document.getElementById('d-intro').style.display='block';document.getElementById('d-quiz').style.display='none';document.getElementById('d-done').style.display='none'}
-function rProfile(){document.getElementById('p-total').textContent=D.tw;document.getElementById('p-streak').textContent=D.st;var days=['一','二','三','四','五','六','日'];var vals=[5,8,12,6,10,3,0];document.getElementById('wchart').innerHTML=days.map(function(d,i){return '<div class="bar-wrap"><div class="bar" style="height:'+vals[i]*8+'px"></div><div class="bar-label">'+d+'</div><div class="bar-val">'+vals[i]+'</div></div>'}).join('');var achs=[{e:'🌟',n:'初学者',d:'学第一个单词',u:D.tw>=1},{e:'📚',n:'词汇达人',d:'学50个单词',u:D.tw>=50},{e:'🔥',n:'坚持一周',d:'连续7天',u:D.st>=7},{e:'🏆',n:'故事高手',d:'读5个故事',u:false},{e:'💎',n:'满分学霸',d:'挑战满分',u:false}];document.getElementById('achs').innerHTML=achs.map(function(a){return '<div class="achievement '+(a.u?'unlocked':'locked')+'"><span class="achievement-emoji">'+a.e+'</span><span class="achievement-name">'+a.n+'</span><span class="achievement-desc">'+a.d+'</span></div>'}).join('')}
-rHome();
-</script>
+
+  <!-- ======== 导航栏（4 栏，由 JS 实现交互） ======== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="热浪快厨标志">
+        <span data-en="HotWave Kitchen<small>HOTWAVE KITCHEN</small>">热浪快厨<small>HOTWAVE KITCHEN</small></span>
+      </a>
+      <button class="lang-btn" id="langBtn" aria-label="切换语言 / Switch language">EN</button>
+      <button class="nav-toggle" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html" data-en="Home">首页</a>
+        <a href="html/menu.html" data-en="Menu">招牌菜单</a>
+        <a href="html/store.html" data-en="Stores &amp; Delivery">门店与配送</a>
+        <a href="html/feedback.html" data-en="Feedback">用户反馈</a>
+        <a href="html/about.html" data-en="About Us">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======== 首屏 ======== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1 data-en="HotWave Kitchen">热浪快厨 HotWave Kitchen</h1>
+        <p class="subtitle" data-en="A burst of warmth, a full tank of energy — a street kitchen cooking everything fresh">一口热浪，元气满格 —— 新鲜现做的街头快厨房</p>
+        <p data-en="We believe &quot;fast food&quot; never means &quot;settling for less&quot;. Freshly baked buns, freshly grilled beef patties and crispy snacks every day — turning every meal into a happy little event with street-kitchen passion.">我们相信"快餐"不等于"将就"。每天现烤面包、现煎牛肉饼、现炸黄金小食，
+           用街头小店的热情，把一顿饭做成一件开心的小事。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="html/menu.html" data-en="View Menu">查看菜单</a>
+          <a class="btn btn-ghost" href="html/store.html" data-en="Find a Store">找最近门店</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="float-chip chip-1" aria-hidden="true">🍅</span>
+        <span class="float-chip chip-2" aria-hidden="true">🧀</span>
+        <span class="float-chip chip-3" aria-hidden="true">🥬</span>
+        <span class="float-chip chip-4" aria-hidden="true">✨</span>
+        <img src="images/burger.svg" alt="热浪招牌汉堡插画 / Signature burger illustration">
+        <div class="hero-badge" data-en="🔥 Cooked fresh · Ready in 15 min">🔥 现做现烤 · 15 分钟出餐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 公告条（动画特效） ======== -->
+  <div class="marquee" aria-label="优惠公告">
+    <div class="marquee-track" data-en="🍔 ¥8 off for new users ｜ 🍟 Buy 1 Get 1 Free on Tuesdays ｜ 🥤 50% off the second drink all day ｜ 🛵 Free delivery within 3 km, arriving in 30 min ｜ 🍔 ¥8 off for new users ｜ 🍟 Buy 1 Get 1 Free on Tuesdays ｜ 🥤 50% off the second drink all day ｜ 🛵 Free delivery within 3 km, arriving in 30 min ｜">🍔 新用户注册立减 8 元 ｜ 🍟 周二买一送一 ｜ 🥤 全天第二杯半价 ｜ 🛵 3 公里内 30 分钟送达 ｜
+      🍔 新用户注册立减 8 元 ｜ 🍟 周二买一送一 ｜ 🥤 全天第二杯半价 ｜ 🛵 3 公里内 30 分钟送达 ｜</div>
+  </div>
+
+  <!-- ======== 招牌推荐 ======== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2 data-en="This Week's Favorites">本周人气招牌</h2>
+        <p data-en="Made to order in our kitchen, served piping hot">厨房现点现做，热气腾腾端上桌</p>
+        <div class="bar"></div>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <img class="rank-badge top1" src="images/top1.svg" alt="TOP1 销量冠军徽标 / TOP1 badge">
+          <div class="thumb"><img src="images/burger.svg" alt="双层芝士牛肉堡 / Double cheese beef burger"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Best Seller">销量冠军</span>
+            <h3 data-en="Double Cheese Beef Burger">双层芝士牛肉堡</h3>
+            <p data-en="Two freshly grilled beef patties, melted cheddar and pickles — juicy in every bite.">两片现煎牛肉饼，融化车打芝士，酸黄瓜解腻，一口爆汁。</p>
+            <div class="price" data-en="¥26 <small>à la carte / combo ¥35</small>">¥26 <small>单点 / 套餐 ¥35</small></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="rank-pill">TOP 2</div>
+          <div class="thumb"><img src="images/fries.svg" alt="黄金脆薯 / Golden fries"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Freshly Fried">现炸出锅</span>
+            <h3 data-en="Golden Fries (Large)">黄金脆薯（大）</h3>
+            <p data-en="Crispy outside, fluffy inside, dusted with our secret seaweed seasoning. Free ketchup refills.">外脆里绵，撒上秘制海苔粉，配番茄酱一起才完整。</p>
+            <div class="price" data-en="¥12 <small>free sauce</small>">¥12 <small>加酱免费</small></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="rank-pill">TOP 3</div>
+          <div class="thumb"><img src="images/drink.svg" alt="冰爽气泡饮 / Sparkling drink"></div>
+          <div class="card-body">
+            <span class="tag" data-en="Perfect with Burgers">解腻神器</span>
+            <h3 data-en="Sparkling Cooler">冰爽气泡饮</h3>
+            <p data-en="Lime or berry flavor, fine bubbles and free ice refills.">青柠与莓果双口味，气泡绵密，冰块免费续。</p>
+            <div class="price" data-en="¥9 <small>50% off the 2nd cup</small>">¥9 <small>第二杯半价</small></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 品牌特色 ======== -->
+  <section class="section features">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2 data-en="Why Choose HotWave Kitchen">为什么选择热浪快厨</h2>
+        <p data-en="Fast is our efficiency; good is our bottom line">快，是效率；好，是底线</p>
+        <div class="bar"></div>
+      </div>
+      <div class="grid">
+        <div class="feature-item reveal">
+          <div class="feature-icon">🥩</div>
+          <h3 data-en="Real Ingredients">真材实料</h3>
+          <p data-en="Beef patties prepared daily and buns baked the same morning — never overnight half-products.">牛肉饼每日现制，面包当天现烤，不使用隔夜半成品。</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">⏱️</div>
+          <h3 data-en="Lightning Fast">出餐够快</h3>
+          <p data-en="Standardized kitchen flow: dine-in in about 8 minutes, delivery within 30 minutes.">标准化厨房动线，堂食平均 8 分钟、外送 30 分钟内送达。</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">💰</div>
+          <h3 data-en="Fair Prices">价格实在</h3>
+          <p data-en="Combos from ¥29, plus 10% student discount in store. Great taste, fair price.">套餐 29 元起，学生证到店再享 9 折，好吃不贵。</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">🥗</div>
+          <h3 data-en="Clean &amp; Transparent">干净透明</h3>
+          <p data-en="Open kitchen, &quot;less oil &amp; salt&quot; options available, and all ingredients fully disclosed.">明厨亮灶，"少油少盐"做法可选，配料表全部公开。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 顾客评价（便签墙，由汉堡详情页移入） ======== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2 data-en="What Customers Say">顾客怎么说</h2>
+        <p data-en="Real feedback from our stores (sample data)">来自门店的真实反馈（示例数据）</p>
+        <div class="bar"></div>
+      </div>
+      <div class="note-wall">
+        <figure class="note note-yellow reveal">
+          <h3 data-en="★★★★★　Xiao Lin · Student">★ ★ ★ ★ ★　小林 · 学生</h3>
+          <p data-en="&quot;The patty is genuinely juicy and the cheese flavor is rich. On Tuesday's buy-1-get-1 deal we split with classmates — under ¥15 each.&quot;">"牛肉饼是真的在流汁，芝士味很浓。周二买一送一和同学拼单，人均不到 15 元。"</p>
+        </figure>
+        <figure class="note note-pink reveal">
+          <h3 data-en="★★★★★　Ah May · Office worker">★ ★ ★ ★ ★　阿May · 上班族</h3>
+          <p data-en="&quot;Ordered delivery at lunch and it arrived in 25 minutes. The bun was not soggy from steam — nice attention to detail.&quot;">"中午点外送 25 分钟就到，面包没有被蒸汽泡软，细节做得很到位。"</p>
+        </figure>
+        <figure class="note note-mint reveal">
+          <h3 data-en="★★★★　Lao Zhou · Local resident">★ ★ ★ ★　老周 · 附近居民</h3>
+          <p data-en="&quot;Brought my kid here. The open kitchen makes the cooking process visible, which feels reassuring. Hope to see more veggie burgers soon.&quot;">"带孩子来吃，明厨亮灶看得见做法比较放心。希望以后多出几款蔬菜堡。"</p>
+        </figure>
+      </div>
+      <div style="text-align: center; margin-top: 38px;" class="reveal">
+        <a class="btn btn-ghost" href="html/feedback.html" data-en="Write Your Review">写下你的评价</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 优惠活动 ======== -->
+  <section class="section">
+    <div class="container">
+      <div class="promo reveal">
+        <div>
+          <h2 data-en="This Week's Special Offer">本周专属优惠</h2>
+          <p data-en="Show the promo code in store or add it to your delivery notes. One use per customer.">到店出示优惠码，或在外送备注中输入即可使用，每位顾客限用一次。</p>
+        </div>
+        <div class="coupon">
+          <div class="coupon-main">
+            <span class="coupon-label" data-en="LIMITED COUPON">限时优惠券</span>
+            <strong>HOTWAVE8</strong>
+            <span class="coupon-note" data-en="One use per customer">每位顾客限用一次</span>
+          </div>
+          <div class="coupon-tear" aria-hidden="true">✂</div>
+          <div class="coupon-side" data-en="STUB<br><small>save for later</small>">副券<br><small>保存使用</small></div>
+        </div>
+        <a class="btn btn-primary" href="html/menu.html" data-en="Order Now">去点单</a>
+      </div>
+      <div class="promo reveal" style="margin-top: 26px; background: linear-gradient(120deg, var(--orange), var(--yellow));">
+        <div>
+          <h2 style="color: var(--red-dark);" data-en="Got feedback or ideas?">有反馈或建议想告诉我们？</h2>
+          <p style="color: var(--brown);" data-en="Click here to open the feedback page — every voice helps us get better.">点击右侧按钮直接进入顾客反馈页，每一个声音都能让我们变得更好。</p>
+        </div>
+        <a class="btn btn-primary" href="html/feedback.html" data-en="Give Feedback">用户反馈</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 页脚 ======== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 data-en="HotWave Kitchen">热浪快厨 HotWave Kitchen</h4>
+          <p data-en="A burst of warmth, a full tank of energy. A street kitchen cooking everything fresh, making every fast meal worth looking forward to.">一口热浪，元气满格。新鲜现做的街头快厨房，让每一顿快餐都值得期待。</p>
+        </div>
+        <div>
+          <h4 data-en="Quick Links">快速导航</h4>
+          <ul>
+            <li><a href="index.html" data-en="Home">首页</a></li>
+            <li><a href="html/menu.html" data-en="Menu">招牌菜单</a></li>
+            <li><a href="html/store.html" data-en="Stores &amp; Delivery">门店与配送</a></li>
+            <li><a href="html/feedback.html" data-en="Feedback &amp; Suggestions">顾客反馈 / 建议</a></li>
+            <li><a href="html/about.html" data-en="About Us / Site Guide">关于我们 / 网站说明</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-en="Contact Us">联系我们</h4>
+          <ul>
+            <li data-en="Order by phone: 0771-88886666">订餐电话：0771-88886666</li>
+            <li data-en="Email: hello@hotwave.example">客服邮箱：hello@hotwave.example</li>
+            <li data-en="Opening hours: 10:00 - 22:00">营业时间：10:00 - 22:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-slogan" data-en="A BURST OF WARMTH, FULL ENERGY">一口热浪，元气满格</div>
+      <div class="footer-bottom">
+        © <span id="year">2026</span> <span data-en="HotWave Kitchen · Course project of &quot;Front-end Enterprise Project Practice&quot;. Original design — please cite the source when reusing.">热浪快厨 HotWave Kitchen · 本站为《前端企业项目实践》课程作品，原创设计，转载请注明出处</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="回到顶部">↑</button>
+  <script src="js/main.js"></script>
 </body>
 </html>

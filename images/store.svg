@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <!-- 门店外观 -->
+  <rect x="0" y="0" width="320" height="200" fill="#ffe9c2"/>
+  <rect x="34" y="66" width="252" height="120" rx="10" fill="#fff6e8"/>
+  <!-- 遮阳棚 -->
+  <path d="M24 66h272l-14 30H38z" fill="#e63946"/>
+  <path d="M38 96h244c-8 12-20 12-28 0-8 12-20 12-28 0-8 12-20 12-28 0-8 12-20 12-28 0-8 12-20 12-28 0-8 12-20 12-28 0-8 12-20 12-28 0-8 12-20 12-28 0z" fill="#ffcb3d"/>
+  <!-- 招牌 -->
+  <rect x="96" y="30" width="128" height="30" rx="15" fill="#3d2b1f"/>
+  <circle cx="122" cy="45" r="8" fill="#ffcb3d"/>
+  <rect x="138" y="38" width="72" height="6" rx="3" fill="#fff6e8"/>
+  <rect x="138" y="50" width="52" height="6" rx="3" fill="#e63946"/>
+  <!-- 门窗 -->
+  <rect x="60" y="112" width="72" height="74" rx="8" fill="#8ecae6"/>
+  <rect x="192" y="112" width="68" height="74" rx="8" fill="#8ecae6"/>
+  <rect x="146" y="112" width="32" height="74" rx="8" fill="#c96a2e"/>
+  <circle cx="170" cy="150" r="4" fill="#ffcb3d"/>
+</svg>

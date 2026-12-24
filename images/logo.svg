@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="56" fill="#e63946"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#ffcb3d" stroke-width="4"/>
+  <!-- 汉堡标志 -->
+  <path d="M26 52c0-14 15-24 34-24s34 10 34 24z" fill="#ffcb3d"/>
+  <circle cx="45" cy="42" r="2.6" fill="#fff6e8"/>
+  <circle cx="60" cy="38" r="2.6" fill="#fff6e8"/>
+  <circle cx="75" cy="42" r="2.6" fill="#fff6e8"/>
+  <rect x="24" y="54" width="72" height="10" rx="5" fill="#7fb069"/>
+  <rect x="24" y="66" width="72" height="12" rx="5" fill="#8c5a3c"/>
+  <path d="M26 82h68c0 7-7 11-16 11H42c-9 0-16-4-16-11z" fill="#f4a340"/>
+</svg>
